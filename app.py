@@ -1,5 +1,18 @@
 import streamlit as st
 from datetime import datetime
+import gspread
+from google.oauth2.service_account import Credentials
+scope = ["https://www.googleapis.com/auth/spreadsheets",
+         "https://www.googleapis.com/auth/drive"]
+
+creds = Credentials.from_service_account_info(
+    st.secrets["google"],
+    scopes=scope
+)
+
+client = gspread.authorize(creds)
+
+sheet = client.open("Candidatos - Triagem").sheet1
 
 st.title("Triagem de Candidatos")
 st.subheader("Coordenador de Vendas")
@@ -65,6 +78,20 @@ if st.button("Enviar avaliação"):
         classificacao = "Médio"
     else:
         classificacao = "Fraco"
+        sheet.append_row([
+        datetime.now().strftime("%d/%m/%Y %H:%M"),
+        nome,
+        formacao,
+        exp_comercial,
+        lideranca,
+        ingles,
+        excel,
+        crm,
+        pontos,
+        classificacao
+    ])
+
+    st.success("Candidatura recebida com sucesso! Nossa equipe irá analisar seu perfil.")
 
     with open("candidatos.txt", "a", encoding="utf-8") as arquivo:
         arquivo.write(
