@@ -82,7 +82,14 @@ if st.button("Enviar avaliação"):
         classificacao = "Médio"
     else:
         classificacao = "Fraco"
-        sheet.append_row([
+    if pontos >= 80:
+        classificacao = "Forte"
+    elif pontos >= 60:
+        classificacao = "Médio"
+    else:
+        classificacao = "Fraco"
+
+    sheet.append_row([
         datetime.now().strftime("%d/%m/%Y %H:%M"),
         nome,
         formacao,
@@ -95,7 +102,7 @@ if st.button("Enviar avaliação"):
         classificacao
     ])
 
-    st.success("Candidatura recebida com sucesso! Nossa equipe irá analisar seu perfil.")
+    st.success("Candidatura recebida e salva na planilha!")
 
     with open("candidatos.txt", "a", encoding="utf-8") as arquivo:
         arquivo.write(
@@ -105,4 +112,3 @@ if st.button("Enviar avaliação"):
         )
 
     st.success("Resposta enviada com sucesso!")
-    st.success("Resposta enviada com sucesso! Nossa equipe irá analisar seu perfil.")
