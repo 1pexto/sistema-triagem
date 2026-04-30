@@ -74,5 +74,4 @@ if st.button("Enviar avaliação"):
         )
 
     st.success("Resposta enviada com sucesso!")
-    st.write(f"Pontuação: {pontos}/100")
-    st.write(f"Classificação: {classificacao}")
+    st.success("Resposta enviada com sucesso! Nossa equipe irá analisar seu perfil.")
